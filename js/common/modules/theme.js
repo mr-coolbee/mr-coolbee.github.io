@@ -1,67 +1,65 @@
-import { revealChange, syncThemeColor } from './color-transition.js';
+const STORAGE_KEY = "theme-preference";
+const BAR_COLORS = { light: "#e4ebf3", dark: "#121419" };
+
+const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+const colorMetas = document.querySelectorAll('meta[name="theme-color"]');
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+const isTheme = (value) => value === "light" || value === "dark";
+const systemTheme = () => (systemDark.matches ? "dark" : "light");
+
+const readStored = () => {
+    try {
+        const value = localStorage.getItem(STORAGE_KEY);
+        return isTheme(value) ? value : null;
+    } catch {
+        return null;
+    }
+};
+
+const writeStored = (value) => {
+    try {
+        if (value) localStorage.setItem(STORAGE_KEY, value);
+        else localStorage.removeItem(STORAGE_KEY);
+    } catch { }
+};
 
 export const initTheme = () => {
-    const STORAGE_KEY = "theme-preference";
-    const THEMES = { light: "light", dark: "dark" };
-    const htmlElement = document.documentElement;
-    const darkModeMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const toggle = document.getElementById("themeToggle");
+    let stored = readStored();
+    const rendered = () => stored ?? systemTheme();
 
-    let themePreference = null;
-
-    const isValidTheme = (theme) => theme === THEMES.light || theme === THEMES.dark;
-
-    const getStoredPreference = () => {
-        try {
-            const stored = localStorage.getItem(STORAGE_KEY);
-            return isValidTheme(stored) ? stored : null;
-        } catch {
-            return null;
-        }
+    const sync = () => {
+        const theme = rendered();
+        for (const meta of colorMetas) meta.content = BAR_COLORS[stored ? theme : meta.media.includes("dark") ? "dark" : "light"];
     };
 
-    const storePreference = (theme) => {
-        try {
-            if (isValidTheme(theme)) {
-                localStorage.setItem(STORAGE_KEY, theme);
-            } else {
-                localStorage.removeItem(STORAGE_KEY);
-            }
-        } catch {}
+    const apply = () => {
+        if (schemeMeta) schemeMeta.content = stored ?? "light dark";
+        sync();
     };
 
-    const getEffectiveTheme = (preference) => isValidTheme(preference) ? preference : (darkModeMediaQuery.matches ? THEMES.dark : THEMES.light);
+    sync();
 
-    const toggleBtn = document.getElementById("themeToggle");
+    toggle?.addEventListener("click", () => {
+        const target = rendered() === "dark" ? "light" : "dark";
+        stored = target === systemTheme() ? null : target;
+        writeStored(stored);
+        if (!document.startViewTransition || reducedMotion.matches) apply();
+        else document.startViewTransition(apply).ready.catch(() => { });
+    });
 
-    const applyTheme = (preference) => {
-        const effective = getEffectiveTheme(preference);
-        htmlElement.setAttribute("data-theme", effective);
-        if (toggleBtn) {
-            const zh = document.documentElement.lang.startsWith("zh");
-            const label = zh ? `切換成${effective === THEMES.dark ? "淺色" : "深色"}主題` : `Switch to ${effective === THEMES.dark ? "light" : "dark"} theme`;
-            toggleBtn.setAttribute("aria-label", label);
-            toggleBtn.title = label;
-        }
-        window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: effective } }));
+    const reload = () => {
+        stored = readStored();
+        apply();
     };
 
-    const toggleTheme = () => {
-        const effective = getEffectiveTheme(themePreference);
-        themePreference = effective === THEMES.dark ? THEMES.light : THEMES.dark;
-        storePreference(themePreference);
-        revealChange(toggleBtn, () => applyTheme(themePreference));
-    };
-
-    themePreference = getStoredPreference();
-    applyTheme(themePreference);
-    syncThemeColor();
-
-    if (toggleBtn) toggleBtn.addEventListener("click", toggleTheme);
-
-    darkModeMediaQuery.addEventListener("change", () => {
-        themePreference = null;
-        storePreference(null);
-        applyTheme(themePreference);
-        syncThemeColor();
+    systemDark.addEventListener("change", sync);
+    addEventListener("storage", (event) => {
+        if (event.key === STORAGE_KEY || event.key === null) reload();
+    });
+    addEventListener("pageshow", (event) => {
+        if (event.persisted) reload();
     });
 };

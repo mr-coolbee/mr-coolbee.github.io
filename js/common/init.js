@@ -1,9 +1,11 @@
 import { initTheme } from './modules/theme.js';
-import { initTopAppBar } from './modules/top-app-bar.js';
-import { initRipple } from './modules/ripple.js';
+import { initHeader } from './modules/header.js';
+import { initCopy } from './modules/copy.js';
+import { initRanges } from './modules/range.js';
 
 export const initCommon = () => {
     initTheme();
-    initTopAppBar();
-    initRipple();
+    initHeader();
+    initCopy();
+    initRanges();
 };

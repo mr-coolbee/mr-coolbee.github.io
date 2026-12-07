@@ -1,11 +1,12 @@
 import { initCommon } from '/js/common/init.js';
-import { VIDEO_PRESETS, videoSupported } from '/js/compress/video.js';
+import { syncRange } from '/js/common/modules/range.js';
+import { VIDEO_PRESETS, videoSupported } from '/js/compress/video-presets.js';
 
 initCommon();
 
 const $ = (selector) => document.querySelector(selector);
 
-const IMAGE_FORMATS = { jpeg: { label: 'JPEG', mime: 'image/jpeg', ext: 'jpg' }, webp: { label: 'WebP', mime: 'image/webp', ext: 'webp' }, avif: { label: 'AVIF', mime: 'image/avif', ext: 'avif' }, png: { label: 'PNG', mime: 'image/png', ext: 'png' }};
+const IMAGE_FORMATS = { jpeg: { label: 'JPEG', mime: 'image/jpeg', ext: 'jpg' }, webp: { label: 'WebP', mime: 'image/webp', ext: 'webp' }, avif: { label: 'AVIF', mime: 'image/avif', ext: 'avif' }, png: { label: 'PNG', mime: 'image/png', ext: 'png' } };
 const MIME_TO_FORMAT = { 'image/jpeg': 'jpeg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' };
 
 const formatBytes = (bytes) => {
@@ -20,10 +21,18 @@ const formatBytes = (bytes) => {
 const kindOf = (file) => {
     if (file.type.startsWith('image/')) return 'image';
     if (file.type.startsWith('video/')) return 'video';
-    return /\.(mp4|m4v|mov|webm|mkv|avi)$/i.test(file.name) ? 'video' : /\.(jpe?g|png|webp|avif|gif|bmp)$/i.test(file.name) ? 'image' : null;
+    if (/\.(mp4|m4v|mov|webm|mkv|avi)$/i.test(file.name)) return 'video';
+    if (/\.(jpe?g|png|webp|avif|gif|bmp)$/i.test(file.name)) return 'image';
+    return null;
 };
 
-const ICONS = { compare: '<path d="M12 3v18M8 7 3 12l5 5M16 7l5 5-5 5"/>', play: '<path d="M8 5v14l11-7Z"/>', download: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>', remove: '<path d="M6 6l12 12M18 6 6 18"/>'};
+const ICONS = {
+    compare: '<path d="M21 17l-18 0"/><path d="M6 10l-3 -3l3 -3"/><path d="M3 7l18 0"/><path d="M18 20l3 -3l-3 -3"/>',
+    play: '<path d="M7 4v16l13 -8l-13 -8"/>',
+    download: '<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/>',
+    remove: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>'
+};
+
 const iconButton = (name, label, onClick) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -35,18 +44,25 @@ const iconButton = (name, label, onClick) => {
     return button;
 };
 
-const els = { imgFormat: $('#imgFormat'), imgQuality: $('#imgQuality'), imgQualityOut: $('#imgQualityOut'), imgWidth: $('#imgWidth'), vidFormat: $('#vidFormat'), vidRes: $('#vidRes'), vidQuality: $('#vidQuality'), vidMute: $('#vidMute')};
+const els = {
+    imgFormat: $('#imgFormat'), imgQuality: $('#imgQuality'), imgQualityOut: $('#imgQualityOut'), imgQualityField: $('#imgQualityField'), imgWidth: $('#imgWidth'),
+    vidFormat: $('#vidFormat'), vidRes: $('#vidRes'), vidQuality: $('#vidQuality'), vidMute: $('#vidMute')
+};
 
 for (const [value, preset] of Object.entries(VIDEO_PRESETS)) els.vidFormat.append(new Option(preset.label, value));
 
-const readImageSettings = () => ({ format: els.imgFormat.value, quality: Number(els.imgQuality.value), maxWidth: Number(els.imgWidth.value) || 0 });
+const readMaxWidth = () => {
+    const value = Math.round(Number(els.imgWidth.value));
+    return els.imgWidth.validity.valid && value >= 16 ? value : 0;
+};
+const readImageSettings = () => ({ format: els.imgFormat.value, quality: Number(els.imgQuality.value), maxWidth: readMaxWidth() });
 const readVideoSettings = () => ({ preset: els.vidFormat.value, maxShort: Number(els.vidRes.value), quality: els.vidQuality.value, mute: els.vidMute.checked });
 
 const syncQualityUi = () => {
     els.imgQualityOut.textContent = els.imgQuality.value;
     const lossless = els.imgFormat.value === 'png';
     els.imgQuality.disabled = lossless;
-    els.imgQuality.closest('.range').toggleAttribute('data-disabled', lossless);
+    els.imgQualityField.toggleAttribute('data-disabled', lossless);
 };
 
 let worker = null;
@@ -86,47 +102,67 @@ let running = false;
 
 const jobList = $('#jobs');
 const resultSection = $('#resultSection');
+const downloadAllButton = $('#downloadAll');
 
 const makeJob = (file, kind) => {
-    const job = { id: nextJobId++, file, kind, state: 'queued', dirty: false, removed: false, progress: 0, result: null, error: '', conversion: null, url: URL.createObjectURL(file), resultUrl: null, li: document.createElement('li')};
-    job.li.className = 'job';
-    return job;
-};
+    const job = { id: nextJobId++, file, kind, state: 'queued', dirty: false, removed: false, progress: 0, frame: 0, result: null, error: '', conversion: null, url: URL.createObjectURL(file), resultUrl: null };
 
-const renderJob = (job) => {
-    const { li } = job;
-    li.dataset.state = job.state;
+    const li = document.createElement('li');
+    li.className = 'job';
 
     const thumb = document.createElement('div');
     thumb.className = 'job-thumb';
-    const media = document.createElement(job.kind === 'video' ? 'video' : 'img');
-    media.src = job.kind === 'video' ? `${job.url}#t=0.1` : job.url;
-    if (job.kind === 'video') { media.muted = true; media.preload = 'metadata'; } else { media.alt = ''; }
-    thumb.append(media);
+    if (kind === 'video') {
+        const video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.src = `${job.url}#t=0.1`;
+        thumb.append(video);
+    } else {
+        const img = new Image();
+        img.alt = '';
+        img.decoding = 'async';
+        img.addEventListener('error', () => img.remove(), { once: true });
+        img.src = job.url;
+        thumb.append(img);
+    }
 
     const body = document.createElement('div');
     body.className = 'job-body';
     const name = document.createElement('p');
     name.className = 'job-name';
-    name.textContent = job.file.name;
-    name.title = job.file.name;
+    name.textContent = file.name;
+    name.title = file.name;
     const meta = document.createElement('p');
     meta.className = 'job-meta';
-    body.append(name, meta);
+    const bar = document.createElement('div');
+    bar.className = 'job-bar';
+    bar.hidden = true;
+    bar.append(document.createElement('i'));
+    body.append(name, meta, bar);
 
     const actions = document.createElement('div');
     actions.className = 'job-actions';
 
+    li.append(thumb, body, actions);
+    Object.assign(job, { li, meta, bar, actions });
+    return job;
+};
+
+const progressText = (job) => `${formatBytes(job.file.size)} · ${job.kind === 'video' ? `轉檔中 ${Math.round(job.progress * 100)}%` : '壓縮中...'}`;
+
+const renderJob = (job) => {
+    const { li, meta, bar, actions } = job;
+    li.dataset.state = job.state;
+    bar.hidden = job.state !== 'working';
+    bar.toggleAttribute('data-indeterminate', job.kind === 'image');
+    bar.style.setProperty('--p', String(job.progress));
+
     if (job.state === 'queued') {
         meta.textContent = `${formatBytes(job.file.size)} · 等待中...`;
     } else if (job.state === 'working') {
-        meta.textContent = `${formatBytes(job.file.size)} · ${job.kind === 'video' ? `轉檔中 ${Math.round(job.progress * 100)}%` : '壓縮中...'}`;
-        const bar = document.createElement('div');
-        bar.className = 'job-bar';
-        bar.style.setProperty('--p', String(job.progress));
-        if (job.kind === 'image') bar.toggleAttribute('data-indeterminate', true);
-        bar.append(document.createElement('i'));
-        body.append(bar);
+        meta.textContent = progressText(job);
     } else if (job.state === 'error') {
         meta.textContent = `失敗：${job.error}`;
     } else if (job.result) {
@@ -136,13 +172,34 @@ const renderJob = (job) => {
         badge.className = 'job-saving';
         if (delta < 0) badge.dataset.bad = '';
         badge.textContent = delta >= 0 ? `−${delta}%` : `+${-delta}%`;
-        meta.append(badge, `${formatBytes(job.file.size)} → ${formatBytes(size)}${note ? ` · ${note}` : ''}`);
-
-        actions.append(iconButton(job.kind === 'video' ? 'play' : 'compare', job.kind === 'video' ? '播放結果' : '比較前後', () => openCompare(job)), iconButton('download', '下載', () => download(job)));
+        meta.replaceChildren(badge, `${formatBytes(job.file.size)} → ${formatBytes(size)}${note ? ` · ${note}` : ''}`);
     }
-    actions.append(iconButton('remove', '移除', () => removeJob(job)));
 
-    li.replaceChildren(thumb, body, actions);
+    const buttons = [];
+    if (job.state === 'done' && job.result) {
+        buttons.push(
+            job.kind === 'video' ? iconButton('play', '播放結果', () => openCompare(job)) : iconButton('compare', '比較前後', () => openCompare(job)),
+            iconButton('download', '下載', () => download(job))
+        );
+    }
+    buttons.push(iconButton('remove', '移除', () => removeJob(job)));
+    actions.replaceChildren(...buttons);
+    syncTools();
+};
+
+const scheduleProgress = (job) => {
+    if (job.frame) return;
+    job.frame = requestAnimationFrame(() => {
+        job.frame = 0;
+        if (job.state !== 'working' || job.removed) return;
+        job.meta.textContent = progressText(job);
+        job.bar.style.setProperty('--p', String(job.progress));
+    });
+};
+
+const syncTools = () => {
+    resultSection.hidden = jobs.length === 0;
+    downloadAllButton.disabled = !jobs.some((job) => job.state === 'done' && job.result);
 };
 
 const download = (job) => {
@@ -157,13 +214,15 @@ const download = (job) => {
 };
 
 const removeJob = (job) => {
+    if (job.removed) return;
     job.removed = true;
-    job.conversion?.cancel().catch(() => {});
+    cancelAnimationFrame(job.frame);
+    job.conversion?.cancel().catch(() => { });
     jobs.splice(jobs.indexOf(job), 1);
     job.li.remove();
     URL.revokeObjectURL(job.url);
     if (job.resultUrl) URL.revokeObjectURL(job.resultUrl);
-    resultSection.hidden = jobs.length === 0;
+    syncTools();
 };
 
 const setResult = (job, blob, info) => {
@@ -195,7 +254,7 @@ const runVideo = async (job) => {
     const { compressVideo } = await import('/js/compress/video.js');
     const out = await compressVideo(job.file, readVideoSettings(), (progress) => {
         job.progress = progress;
-        if (job.state === 'working') renderJob(job);
+        scheduleProgress(job);
     }, (conversion) => { job.conversion = conversion; });
     const resized = out.width !== out.srcWidth || out.height !== out.srcHeight;
     const dims = resized ? `${out.srcWidth}×${out.srcHeight} → ${out.width}×${out.height}` : `${out.width}×${out.height}`;
@@ -235,7 +294,7 @@ const requeue = (kind) => {
         if (job.kind !== kind) continue;
         if (job.state === 'working') {
             job.dirty = true;
-            job.conversion?.cancel().catch(() => {});
+            job.conversion?.cancel().catch(() => { });
         } else {
             job.state = 'queued';
             renderJob(job);
@@ -252,20 +311,19 @@ const requeueImages = debounce(() => requeue('image'), 350);
 const requeueVideos = debounce(() => requeue('video'), 350);
 
 const addFiles = (files) => {
-    let added = 0;
+    const added = [];
     for (const file of files) {
         const kind = kindOf(file);
         if (!kind) continue;
         const job = makeJob(file, kind);
         jobs.push(job);
-        jobList.append(job.li);
+        added.push(job.li);
         renderJob(job);
-        added++;
     }
-    if (added) {
-        resultSection.hidden = false;
-        pump();
-    }
+    if (!added.length) return;
+    jobList.append(...added);
+    syncTools();
+    pump();
 };
 
 const cmp = $('#cmp');
@@ -297,15 +355,27 @@ const openCompare = (job) => {
         cmpStage.append(after, before);
         cmpRange.hidden = false;
         cmpRange.value = '50';
+        syncRange(cmpRange);
         cmpStage.style.setProperty('--pos', '50%');
     }
     cmp.showModal();
 };
 
-cmpRange.addEventListener('input', () => cmpStage.style.setProperty('--pos', `${cmpRange.value}%`));
+cmpRange.addEventListener('input', () => {
+    cmpStage.style.setProperty('--pos', `${cmpRange.value}%`);
+});
 $('#cmpClose').addEventListener('click', () => cmp.close());
-cmp.addEventListener('click', (event) => { if (event.target === cmp) cmp.close(); });
 cmp.addEventListener('close', () => cmpStage.replaceChildren());
+
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (event) => {
+        const r = cmp.getBoundingClientRect();
+        return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    cmp.addEventListener('pointerdown', (event) => { pressedOutside = outside(event); });
+    cmp.addEventListener('pointerup', (event) => { if (pressedOutside && outside(event)) cmp.close(); });
+}
 
 els.imgFormat.addEventListener('change', () => { syncQualityUi(); requeueImages(); });
 els.imgQuality.addEventListener('input', () => { syncQualityUi(); requeueImages(); });
@@ -320,7 +390,11 @@ const drop = $('#drop');
     event.preventDefault();
     drop.setAttribute('data-over', '');
 }));
-['dragleave', 'drop'].forEach((type) => drop.addEventListener(type, () => drop.removeAttribute('data-over')));
+drop.addEventListener('dragleave', (event) => {
+    if (!drop.contains(event.relatedTarget)) drop.removeAttribute('data-over');
+});
+drop.addEventListener('drop', () => drop.removeAttribute('data-over'));
+
 addEventListener('dragover', (event) => event.preventDefault());
 addEventListener('drop', (event) => {
     event.preventDefault();
@@ -331,8 +405,8 @@ addEventListener('paste', (event) => {
     if (files.length) addFiles(files);
 });
 
-$('#downloadAll').addEventListener('click', async () => {
-    for (const job of jobs.filter((j) => j.result)) {
+downloadAllButton.addEventListener('click', async () => {
+    for (const job of jobs.filter((j) => j.state === 'done' && j.result)) {
         download(job);
         await new Promise((resolve) => setTimeout(resolve, 250));
     }

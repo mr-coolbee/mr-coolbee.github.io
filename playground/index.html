@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#e4ebf3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121419" media="(prefers-color-scheme: dark)">
+    <script src="/js/common/theme-init.js"></script>
+    <meta name="robots" content="noindex">
+
+    <title>Playground - Coolbee</title>
+    <link rel="icon" type="image/svg+xml" href="/web-assets/common/icons/favicon.svg">
+    <link rel="stylesheet" href="/css/common/main.css">
+    <link rel="stylesheet" href="/css/common/forms.css">
+    <link rel="stylesheet" href="/css/common/prose.css">
+    <link rel="stylesheet" href="/css/sns/main.css">
+    <link rel="stylesheet" href="/css/compress/main.css">
+    <link rel="stylesheet" href="/css/playground/main.css">
+    <script type="module" src="/js/playground/main.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="site-mark" href="/"><svg viewBox="0 0 100 100" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="markFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#5fb1ff" />
+                            <stop offset="1" stop-color="#0a66d6" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="46" fill="url(#markFill)" />
+                    <path d="M31 67V34l19 23 19-23v33" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>Coolbee</a>
+            <button class="icon-btn theme-toggle" type="button" id="themeToggle" aria-label="切換淺色或深色主題"
+                title="切換淺色或深色主題">
+                <svg class="icon to-dark" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
+                </svg>
+                <svg class="icon to-light" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                    <path
+                        d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main class="page page-wide">
+        <div class="page-head">
+            <h1 class="page-title">Playground</h1>
+            <p class="page-lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </div>
+
+        <nav class="pg-toc" aria-label="Sections">
+            <a href="#color">Color</a>
+            <a href="#type">Type</a>
+            <a href="#buttons">Buttons</a>
+            <a href="#rows">Rows</a>
+            <a href="#form">Form</a>
+            <a href="#indicators">Indicators</a>
+            <a href="#compress">Compress</a>
+            <a href="#overlays">Overlays</a>
+            <a href="#prose">Prose</a>
+            <a href="#media">Media</a>
+            <a href="#page-heads">Page head</a>
+        </nav>
+
+        <section class="section" id="color" aria-labelledby="t-color">
+            <h2 class="section-title" id="t-color">Color</h2>
+            <div class="sheet pg-pad">
+                <ul class="pg-swatches">
+                    <li><i style="background:var(--text)"></i>--text</li>
+                    <li><i style="background:var(--text-2)"></i>--text-2</li>
+                    <li><i style="background:var(--text-3)"></i>--text-3</li>
+                    <li><i style="background:var(--text-on-backdrop)"></i>--text-on-backdrop</li>
+                    <li><i style="background:var(--accent)"></i>--accent</li>
+                    <li><i style="background:linear-gradient(var(--blue-top),var(--blue-bottom))"></i>--blue-top /
+                        --blue-bottom</li>
+                    <li><i style="background:var(--success)"></i>--success</li>
+                    <li><i style="background:var(--warn)"></i>--warn</li>
+                    <li><i style="background:var(--danger)"></i>--danger</li>
+                    <li><i style="background:var(--line)"></i>--line</li>
+                    <li><i style="background:var(--track)"></i>--track</li>
+                    <li><i style="background:var(--code-bg)"></i>--code-bg</li>
+                    <li><i style="background:var(--sheet-solid)"></i>--sheet-solid</li>
+                    <li><i style="background:var(--page-bg)"></i>--page-bg</li>
+                </ul>
+            </div>
+            <div class="pg-sheets">
+                <div class="sheet pg-pad">.sheet</div>
+                <div class="pg-pad pg-flat">no sheet</div>
+            </div>
+        </section>
+
+        <section class="section" id="type" aria-labelledby="t-type">
+            <h2 class="section-title" id="t-type">Type</h2>
+            <div class="sheet pg-pad pg-type">
+                <p class="page-title">Display 64 · 200</p>
+                <p class="lost-code">404</p>
+                <p class="page-lead">Lead 18 · light · Lorem ipsum dolor sit amet.</p>
+                <p class="section-title pg-flush">Section title 13 · 500</p>
+                <p>Body 16 · Lorem ipsum dolor sit amet, consectetur adipiscing elit. 海內存知己，天涯若比鄰。</p>
+                <p class="row-sub">Row sub 14 · light · Lorem ipsum dolor sit amet.</p>
+                <p class="pg-weights"><span style="font-weight:100">100</span> <span style="font-weight:200">200</span>
+                    <span style="font-weight:300">300</span> <span style="font-weight:400">400</span> <span
+                        style="font-weight:500">500</span> <span style="font-weight:600">600</span> <span
+                        style="font-weight:700">700</span></p>
+                <p><code>Mono 14 ui-monospace</code></p>
+                <p>Tabular numbers: <span style="font-variant-numeric:tabular-nums">1111 / 8888</span></p>
+                <p>Long word: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+            </div>
+        </section>
+
+        <section class="section" id="buttons" aria-labelledby="t-buttons">
+            <h2 class="section-title" id="t-buttons">Buttons</h2>
+            <div class="sheet">
+                <div class="pg-line">
+                    <span class="pg-label">.btn</span>
+                    <button class="btn" type="button">Button</button>
+                    <button class="btn" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                            <path d="M7 11l5 5l5 -5" />
+                            <path d="M12 4l0 12" />
+                        </svg>Icon</button>
+                    <button class="btn" type="button" disabled>Disabled</button>
+                    <a class="btn" href="#buttons">Link</a>
+                </div>
+                <div class="pg-line">
+                    <span class="pg-label">.btn-primary</span>
+                    <button class="btn btn-primary" type="button">Primary</button>
+                    <button class="btn btn-primary" type="button"><svg class="icon" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                            <path d="M7 11l5 5l5 -5" />
+                            <path d="M12 4l0 12" />
+                        </svg>Icon</button>
+                    <button class="btn btn-primary" type="button" disabled>Disabled</button>
+                    <a class="btn btn-primary" href="#buttons"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>Link</a>
+                </div>
+                <div class="pg-line">
+                    <span class="pg-label">.icon-btn</span>
+                    <button class="icon-btn" type="button" aria-label="Add"><svg class="icon" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path d="M12 5l0 14" />
+                            <path d="M5 12l14 0" />
+                        </svg></button>
+                    <button class="icon-btn" type="button" aria-label="Compare"><svg class="icon" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path d="M21 17l-18 0" />
+                            <path d="M6 10l-3 -3l3 -3" />
+                            <path d="M3 7l18 0" />
+                            <path d="M18 20l3 -3l-3 -3" />
+                        </svg></button>
+                    <button class="icon-btn" type="button" aria-label="Download"><svg class="icon" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                            <path d="M7 11l5 5l5 -5" />
+                            <path d="M12 4l0 12" />
+                        </svg></button>
+                    <button class="icon-btn" type="button" aria-label="Disabled" disabled><svg class="icon"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 6l-12 12" />
+                            <path d="M6 6l12 12" />
+                        </svg></button>
+                </div>
+                <div class="pg-line">
+                    <span class="pg-label">&lt;button&gt;</span>
+                    <button type="button">button</button>
+                    <button type="button" disabled>disabled</button>
+                    <input type="button" value="input button">
+                    <input type="submit" value="submit">
+                    <input type="reset" value="reset">
+                </div>
+                <div class="pg-line">
+                    <span class="pg-label">.handle</span>
+                    <a class="handle" href="#buttons">Coolbee<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17 7l-10 10" />
+                            <path d="M8 7l9 0l0 9" />
+                        </svg></a>
+                    <button class="handle" type="button" data-copy="coolbee_awab">coolbee_awab<span
+                            class="handle-icon"><svg class="icon if-idle" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                                <path
+                                    d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                            </svg><svg class="icon if-copied" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12l5 5l10 -10" />
+                            </svg></span></button>
+                    <button class="handle" type="button" data-copied>data-copied<span class="handle-icon"><svg
+                                class="icon if-idle" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                                <path
+                                    d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                            </svg><svg class="icon if-copied" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12l5 5l10 -10" />
+                            </svg></span></button>
+                </div>
+                <div class="pg-line">
+                    <span class="pg-label">.tag</span>
+                    <span class="tag">Promote</span>
+                    <span class="job-saving">−42%</span>
+                    <span class="job-saving" data-bad>+3%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="rows" aria-labelledby="t-rows">
+            <h2 class="section-title" id="t-rows">Rows</h2>
+            <ul class="rows sheet">
+                <li>
+                    <a class="row" href="#rows">
+                        <span class="row-icon"><img src="/web-assets/common/icons/cube-arcade-icon.png" alt=""
+                                width="30" height="30"></span>
+                        <span class="row-text">
+                            <span class="row-title">Cube Arcade<span class="tag">Promote</span></span>
+                            <span class="row-sub">類 Omlet Arcade 多人連線平台</span>
+                        </span>
+                        <span class="row-end"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M17 7l-10 10" />
+                                <path d="M8 7l9 0l0 9" />
+                            </svg></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="row" href="#rows">
+                        <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                                <path d="M16 12v1.5a2.5 2.5 0 0 0 5 0v-1.5a9 9 0 1 0 -5.5 8.28" />
+                            </svg></span>
+                        <span class="row-text">
+                            <span class="row-title">SNS</span>
+                        </span>
+                        <span class="row-end"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9 6l6 6l-6 6" />
+                            </svg></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="row" href="#rows">
+                        <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+                                <path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+                                <path
+                                    d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3" />
+                                <path d="M7 16.5c3.5 1 6.5 1 10 0" />
+                            </svg></span>
+                        <span class="row-text">
+                            <span class="row-title">A very long headline
+                                aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</span>
+                            <span class="row-sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
+                                placerat at lorem ut ullamcorper.</span>
+                        </span>
+                        <span class="row-end"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9 6l6 6l-6 6" />
+                            </svg></span>
+                    </a>
+                </li>
+                <li>
+                    <div class="row">
+                        <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M15 8h.01" />
+                                <path
+                                    d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12" />
+                                <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />
+                                <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" />
+                            </svg></span>
+                        <span class="row-text">
+                            <span class="row-title">Non-interactive item</span>
+                        </span>
+                    </div>
+                </li>
+            </ul>
+            <ul class="rows sheet accounts pg-gap">
+                <li>
+                    <div class="row">
+                        <span class="row-icon"><img src="/web-assets/common/icons/cube-arcade-icon.png" alt=""
+                                width="30" height="30"></span>
+                        <span class="row-title">Cube Arcade</span>
+                        <span class="row-end handles"><a class="handle" href="#rows">Coolbee<svg class="icon"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M17 7l-10 10" />
+                                    <path d="M8 7l9 0l0 9" />
+                                </svg></a></span>
+                    </div>
+                </li>
+                <li>
+                    <div class="row row-multi">
+                        <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+                                <path d="M14 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+                                <path
+                                    d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-.972 1.923a11.913 11.913 0 0 0 -4.053 0l-.975 -1.923c-1.5 .16 -3.043 .485 -4.5 1.5c-2 5.667 -2.167 9.833 -1.5 11.5c.667 1.333 2 3 3.5 3c.5 0 2 -2 2 -3" />
+                                <path d="M7 16.5c3.5 1 6.5 1 10 0" />
+                            </svg></span>
+                        <span class="row-title">Discord</span>
+                        <span class="row-end handles"><button class="handle" type="button"
+                                data-copy="coolbee_awab">coolbee_awab<span class="handle-icon"><svg class="icon if-idle"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                                        <path
+                                            d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                                    </svg><svg class="icon if-copied" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M5 12l5 5l10 -10" />
+                                    </svg></span></button><button class="handle" type="button"
+                                data-copy="coolbee_22222">coolbee_22222<span class="handle-icon"><svg
+                                        class="icon if-idle" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                                        <path
+                                            d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                                    </svg><svg class="icon if-copied" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M5 12l5 5l10 -10" />
+                                    </svg></span></button></span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="section" id="form" aria-labelledby="t-form">
+            <h2 class="section-title" id="t-form">Form</h2>
+            <form class="settings" action="#form" onsubmit="return false">
+                <div class="sheet settings-group" role="group" aria-labelledby="g-text">
+                    <h3 class="group-head" id="g-text"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M15 8h.01" />
+                            <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12" />
+                            <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />
+                            <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" />
+                        </svg>Text field</h3>
+                    <div class="field"><label for="f-text">text</label><input type="text" id="f-text"
+                            placeholder="placeholder"></div>
+                    <div class="field"><label for="f-value">value</label><input type="text" id="f-value" value="Value">
+                    </div>
+                    <div class="field"><label for="f-email">email</label><input type="email" id="f-email"
+                            value="coolbee@" required></div>
+                    <p class="field-hint">.field-hint · Oops! There's an error!</p>
+                    <div class="field"><label for="f-password">password</label><input type="password" id="f-password"
+                            value="password"></div>
+                    <div class="field"><label for="f-search">search</label><input type="search" id="f-search"
+                            placeholder="search"></div>
+                    <div class="field"><label for="f-url">url</label><input type="url" id="f-url"
+                            placeholder="https://"></div>
+                    <div class="field"><label for="f-tel">tel</label><input type="tel" id="f-tel"></div>
+                    <div class="field"><label for="f-number">number</label><input type="number" id="f-number" min="16"
+                            max="16384" value="1080"></div>
+                    <div class="field"><label for="f-list">datalist</label><input type="text" id="f-list"
+                            list="pg-list"><datalist id="pg-list">
+                            <option value="Option one"></option>
+                            <option value="Option two"></option>
+                        </datalist></div>
+                    <div class="field"><label for="f-readonly">readonly</label><input type="text" id="f-readonly"
+                            value="readonly" readonly></div>
+                    <div class="field"><label for="f-disabled">disabled</label><input type="text" id="f-disabled"
+                            value="disabled" disabled></div>
+                    <div class="field"><label for="f-textarea">textarea</label><textarea
+                            id="f-textarea">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</textarea></div>
+                </div>
+
+                <div class="sheet settings-group" role="group" aria-labelledby="g-pick">
+                    <h3 class="group-head" id="g-pick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" />
+                            <path d="M8 4l0 16" />
+                            <path d="M16 4l0 16" />
+                            <path d="M4 8l4 0" />
+                            <path d="M4 16l4 0" />
+                            <path d="M4 12l16 0" />
+                            <path d="M16 8l4 0" />
+                            <path d="M16 16l4 0" />
+                        </svg>Pickers</h3>
+                    <div class="field"><label for="f-select">select</label><select id="f-select">
+                            <option>Option one</option>
+                            <option>Option two</option>
+                            <optgroup label="optgroup">
+                                <option>Option three</option>
+                            </optgroup>
+                        </select></div>
+                    <div class="field"><label for="f-select-long">long</label><select id="f-select-long">
+                            <option>MP4・H.265（較小，部分瀏覽器不支援）</option>
+                        </select></div>
+                    <div class="field"><label for="f-select-off">disabled</label><select id="f-select-off" disabled>
+                            <option>Option one</option>
+                        </select></div>
+                    <div class="field"><label for="f-multi">multiple</label><select id="f-multi" multiple size="3">
+                            <option selected>Option one</option>
+                            <option>Option two</option>
+                            <option>Option three</option>
+                            <option>Option four</option>
+                        </select></div>
+                    <div class="field"><label for="f-date">date</label><input type="date" id="f-date"
+                            value="2026-12-07"></div>
+                    <div class="field"><label for="f-time">time</label><input type="time" id="f-time" value="13:37">
+                    </div>
+                    <div class="field"><label for="f-dtl">datetime-local</label><input type="datetime-local" id="f-dtl"
+                            value="2026-12-07T13:37"></div>
+                    <div class="field"><label for="f-month">month</label><input type="month" id="f-month"
+                            value="2026-12"></div>
+                    <div class="field"><label for="f-week">week</label><input type="week" id="f-week" value="2026-W49">
+                    </div>
+                    <div class="field"><label for="f-color">color</label><input type="color" id="f-color"
+                            value="#1673e2"></div>
+                    <div class="field"><label for="f-file">file</label><input type="file" id="f-file"></div>
+                    <div class="field"><label for="f-range">range</label><span class="slider-wrap"><input type="range"
+                                id="f-range" min="1" max="100" value="75"><output for="f-range">75</output></span></div>
+                    <div class="field"><label for="f-range-off">disabled</label><span class="slider-wrap"><input
+                                type="range" id="f-range-off" value="30" disabled><output
+                                for="f-range-off">30</output></span></div>
+                    <div class="field"><label class="check"><input type="checkbox" checked>Checked</label></div>
+                    <div class="field"><label class="check"><input type="checkbox">Unchecked</label></div>
+                    <div class="field"><label class="check"><input type="checkbox"
+                                id="f-indeterminate">Indeterminate</label></div>
+                    <div class="field"><label class="check"><input type="checkbox" disabled>Disabled</label></div>
+                    <div class="field"><label class="check"><input type="checkbox" checked disabled>Disabled
+                            checked</label></div>
+                </div>
+
+                <fieldset class="pg-span">
+                    <legend>fieldset / legend</legend>
+                    <div class="pg-line pg-line-bare">
+                        <label class="check"><input type="radio" name="pg-radio" checked>Radio one</label>
+                        <label class="check"><input type="radio" name="pg-radio">Radio two</label>
+                        <label class="check"><input type="radio" name="pg-radio" disabled>Disabled</label>
+                        <label class="check"><input type="radio" name="pg-radio-2" checked disabled>Disabled
+                            checked</label>
+                    </div>
+                </fieldset>
+
+                <div class="sheet pg-span" role="group" aria-label="Inline">
+                    <div class="pg-line">
+                        <span class="pg-label">inline</span>
+                        <input type="text" value="Value" aria-label="text">
+                        <select aria-label="select">
+                            <option>Option one</option>
+                        </select>
+                        <button class="btn" type="button">Button</button>
+                        <button class="btn btn-primary" type="button">Primary</button>
+                        <input type="color" value="#34c759" aria-label="color">
+                        <label class="check"><input type="checkbox" checked>Checked</label>
+                        <label><input type="checkbox"> bare checkbox</label>
+                        <label><input type="radio" checked> bare radio</label>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="section" id="indicators" aria-labelledby="t-indicators">
+            <h2 class="section-title" id="t-indicators">Indicators</h2>
+            <div class="sheet">
+                <div class="pg-line"><span class="pg-label">progress</span><progress value="0"
+                        max="100">0%</progress><progress value="40" max="100">40%</progress><progress value="100"
+                        max="100">100%</progress></div>
+                <div class="pg-line"><span class="pg-label">indeterminate</span><progress>…</progress></div>
+                <div class="pg-line"><span class="pg-label">meter</span><meter min="0" max="100" low="30" high="70"
+                        optimum="80" value="85">85</meter><meter min="0" max="100" low="30" high="70" optimum="80"
+                        value="50">50</meter><meter min="0" max="100" low="30" high="70" optimum="80"
+                        value="15">15</meter></div>
+                <div class="pg-line"><span class="pg-label">output</span><output>1111 / 8888</output></div>
+            </div>
+        </section>
+
+        <section class="section" id="compress" aria-labelledby="t-compress">
+            <h2 class="section-title" id="t-compress">Compress</h2>
+            <label class="sheet drop">
+                <input type="file" accept="image/*,video/*" multiple>
+                <svg class="icon drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 8h.01" />
+                    <path d="M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5" />
+                    <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l3.5 3.5" />
+                    <path d="M14 14l1 -1c.679 -.653 1.473 -.829 2.214 -.526" />
+                    <path d="M19 22v-6" />
+                    <path d="M22 19l-3 -3l-3 3" />
+                </svg>
+                <span class="drop-title">拖曳、貼上...或點這裡選擇</span>
+                <span class="drop-note">圖片 (JPEG、PNG、WebP、AVIF...)、影片 (MP4、MOV、WebM...)。所有檔案都在瀏覽器處理，不會上傳。</span>
+            </label>
+            <label class="sheet drop pg-gap" data-over>
+                <input type="file" tabindex="-1">
+                <svg class="icon drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 8h.01" />
+                    <path d="M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5" />
+                    <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l3.5 3.5" />
+                    <path d="M14 14l1 -1c.679 -.653 1.473 -.829 2.214 -.526" />
+                    <path d="M19 22v-6" />
+                    <path d="M22 19l-3 -3l-3 3" />
+                </svg>
+                <span class="drop-title">data-over</span>
+            </label>
+            <p class="notice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 9v4" />
+                    <path
+                        d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" />
+                    <path d="M12 16h.01" />
+                </svg><span>這個瀏覽器不支援 WebCodecs，無法壓縮影片。需要使用新版 Chrome、Firefox、Safari。</span></p>
+            <div class="sheet pg-gap">
+                <ul class="jobs">
+                    <li class="job" data-state="queued">
+                        <div class="job-thumb"><img src="/web-assets/common/icons/cube-arcade-icon.png" alt=""></div>
+                        <div class="job-body">
+                            <p class="job-name">cube-arcade-icon.png</p>
+                            <p class="job-meta">1.2 MB · 等待中...</p>
+                        </div>
+                        <div class="job-actions"><button class="icon-btn" type="button" aria-label="移除"><svg
+                                    class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg></button></div>
+                    </li>
+                    <li class="job" data-state="working">
+                        <div class="job-thumb"></div>
+                        <div class="job-body">
+                            <p class="job-name">IMG_0001.HEIC</p>
+                            <p class="job-meta">3.4 MB · 壓縮中...</p>
+                            <div class="job-bar" data-indeterminate><i></i></div>
+                        </div>
+                        <div class="job-actions"><button class="icon-btn" type="button" aria-label="移除"><svg
+                                    class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg></button></div>
+                    </li>
+                    <li class="job" data-state="working">
+                        <div class="job-thumb"></div>
+                        <div class="job-body">
+                            <p class="job-name">VID_0001.MOV</p>
+                            <p class="job-meta">48.0 MB · 轉檔中 40%</p>
+                            <div class="job-bar" style="--p:0.4"><i></i></div>
+                        </div>
+                        <div class="job-actions"><button class="icon-btn" type="button" aria-label="移除"><svg
+                                    class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg></button></div>
+                    </li>
+                    <li class="job" data-state="done">
+                        <div class="job-thumb"><img src="/web-assets/common/icons/cube-arcade-icon.png" alt=""></div>
+                        <div class="job-body">
+                            <p class="job-name">a-very-long-file-name-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png
+                            </p>
+                            <p class="job-meta"><span class="job-saving">−42%</span>1.2 MB → 696 KB</p>
+                        </div>
+                        <div class="job-actions"><button class="icon-btn" type="button" aria-label="比較前後"
+                                data-open="cmp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M21 17l-18 0" />
+                                    <path d="M6 10l-3 -3l3 -3" />
+                                    <path d="M3 7l18 0" />
+                                    <path d="M18 20l3 -3l-3 -3" />
+                                </svg></button><button class="icon-btn" type="button" aria-label="下載"><svg class="icon"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                                    <path d="M7 11l5 5l5 -5" />
+                                    <path d="M12 4l0 12" />
+                                </svg></button><button class="icon-btn" type="button" aria-label="移除"><svg class="icon"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg></button></div>
+                    </li>
+                    <li class="job" data-state="done">
+                        <div class="job-thumb"></div>
+                        <div class="job-body">
+                            <p class="job-name">VID_0002.MP4</p>
+                            <p class="job-meta"><span class="job-saving" data-bad>+3%</span>2.0 MB → 2.0 MB · 已經夠小，沿用原檔
+                            </p>
+                        </div>
+                        <div class="job-actions"><button class="icon-btn" type="button" aria-label="播放結果"><svg
+                                    class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M7 4v16l13 -8l-13 -8" />
+                                </svg></button><button class="icon-btn" type="button" aria-label="下載"><svg class="icon"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                                    <path d="M7 11l5 5l5 -5" />
+                                    <path d="M12 4l0 12" />
+                                </svg></button><button class="icon-btn" type="button" aria-label="移除"><svg class="icon"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg></button></div>
+                    </li>
+                    <li class="job" data-state="error">
+                        <div class="job-thumb"></div>
+                        <div class="job-body">
+                            <p class="job-name">broken.mov</p>
+                            <p class="job-meta">失敗：這個影片無法轉換（編碼或容器不受支援）</p>
+                        </div>
+                        <div class="job-actions"><button class="icon-btn" type="button" aria-label="移除"><svg
+                                    class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M18 6l-12 12" />
+                                    <path d="M6 6l12 12" />
+                                </svg></button></div>
+                    </li>
+                </ul>
+                <div class="job-tools">
+                    <button class="btn" type="button">清空</button>
+                    <button class="btn btn-primary" type="button"><svg class="icon" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                            <path d="M7 11l5 5l5 -5" />
+                            <path d="M12 4l0 12" />
+                        </svg>全部下載</button>
+                </div>
+            </div>
+            <p class="sources pg-gap">
+                圖片使用 <a href="https://github.com/jamsinclair/jSquash" target="_blank" rel="noopener">jSquash</a>；<br>
+                影片使用 <a href="https://mediabunny.dev" target="_blank" rel="noopener">Mediabunny</a>。
+            </p>
+        </section>
+
+        <section class="section" id="overlays" aria-labelledby="t-overlays">
+            <h2 class="section-title" id="t-overlays">Overlays</h2>
+            <div class="sheet">
+                <div class="pg-line">
+                    <span class="pg-label">dialog</span>
+                    <button class="btn" type="button" data-open="pgDialog">showModal()</button>
+                    <button class="btn" type="button" data-open="cmp">.cmp</button>
+                    <button class="btn" type="button" popovertarget="pgPopover">popover</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="prose" aria-labelledby="t-prose">
+            <h2 class="section-title" id="t-prose">Prose</h2>
+            <article class="sheet pg-pad prose">
+                <h1>h1 heading</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent placerat at lorem ut ullamcorper.
+                    Vivamus consequat, neque posuere feugiat viverra, massa lectus semper arcu, vel suscipit turpis dui
+                    dapibus est.</p>
+                <h2>h2 heading</h2>
+                <p>Curabitur tempor porta dolor, sed tincidunt neque pharetra eget. Proin mollis orci vitae augue
+                    pulvinar, at blandit turpis congue.</p>
+                <h3>h3 heading</h3>
+                <h4>h4 heading</h4>
+                <h5>h5 heading</h5>
+                <h6>h6 heading</h6>
+                <p><strong>strong</strong>, <b>b</b>, <em>em</em>, <i>i</i>, <u>u</u>, <s>s</s>, <del>del</del>,
+                    <ins>ins</ins>, <mark>mark</mark>, <small>small</small>, <abbr title="abbreviation">abbr</abbr>,
+                    <dfn>dfn</dfn>, <cite>cite</cite>, <q>q</q>, <code>code</code>, <kbd>Alt + F4</kbd>,
+                    <samp>samp</samp>, <var>var</var>, H<sub>2</sub>O, x<sup>2</sup>, <time
+                        datetime="2026-12-07">time</time>, <bdi>bdi</bdi>, <ruby>漢<rp>(</rp>
+                        <rt>ㄏㄢˋ</rt>
+                        <rp>)</rp>字<rp>(</rp>
+                        <rt>ㄗˋ</rt>
+                        <rp>)</rp>
+                    </ruby>, <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener">link</a>,
+                    aaaaaaaaaaaaaaaaaaaaaaaa<wbr>aaaaaaaaaaaaaaaaaaaaaaaa</p>
+                <ul>
+                    <li>Unordered one</li>
+                    <li>Unordered two
+                        <ul>
+                            <li>Nested one</li>
+                            <li>Nested two</li>
+                        </ul>
+                    </li>
+                </ul>
+                <ol>
+                    <li>Ordered one</li>
+                    <li>Ordered two</li>
+                </ol>
+                <dl>
+                    <dt>dt term</dt>
+                    <dd>dd description</dd>
+                    <dt>dt term</dt>
+                    <dd>dd description</dd>
+                </dl>
+                <blockquote>
+                    <p>海內存知己，天涯若比鄰。<cite>王勃</cite></p>
+                </blockquote>
+                <hr>
+                <pre><code>const hello = "world";
+console.log(hello);</code></pre>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Sample table">
+                    <table>
+                        <caption>caption</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">col0</th>
+                                <th scope="col">col1</th>
+                                <th scope="col">col2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">row1</th>
+                                <td>1111</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">row2</th>
+                                <td>8888</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">row3</th>
+                                <td>1234</td>
+                                <td>6</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row">tfoot</th>
+                                <td>11233</td>
+                                <td>12</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <details>
+                    <summary>details</summary>
+                    <p>Close by default</p>
+                </details>
+                <details open>
+                    <summary>details open</summary>
+                    <p>Open by default</p>
+                </details>
+                <figure>
+                    <img src="/web-assets/common/icons/cube-arcade-icon.png" alt="Cube Arcade icon" width="96"
+                        height="96">
+                    <figcaption>figcaption</figcaption>
+                </figure>
+                <address>address · <a href="/sns/">SNS</a></address>
+            </article>
+        </section>
+
+        <section class="section" id="media" aria-labelledby="t-media">
+            <h2 class="section-title" id="t-media">Media</h2>
+            <div class="sheet pg-pad prose pg-media">
+                <figure><img src="/web-assets/common/icons/cube-arcade-icon.png" alt="" width="96" height="96">
+                    <figcaption>img</figcaption>
+                </figure>
+                <figure>
+                    <picture>
+                        <source srcset="/web-assets/common/icons/favicon.svg" type="image/svg+xml"><img
+                            src="/web-assets/common/icons/cube-arcade-icon.png" alt="" width="96" height="96">
+                    </picture>
+                    <figcaption>picture</figcaption>
+                </figure>
+                <figure><svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
+                        <circle cx="50" cy="50" r="46" fill="url(#markFill)" />
+                        <path d="M31 67V34l19 23 19-23v33" fill="none" stroke="#fff" stroke-width="7"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <figcaption>svg</figcaption>
+                </figure>
+                <figure><canvas id="pgCanvas" width="96" height="96"></canvas>
+                    <figcaption>canvas</figcaption>
+                </figure>
+                <figure class="pg-wide"><video controls width="320" height="180" preload="none"></video>
+                    <figcaption>video</figcaption>
+                </figure>
+                <figure class="pg-wide"><audio controls preload="none"></audio>
+                    <figcaption>audio</figcaption>
+                </figure>
+                <figure class="pg-wide"><iframe title="iframe" width="320" height="120"
+                        srcdoc="&lt;p style='font:14px system-ui;padding:8px'&gt;iframe srcdoc&lt;/p&gt;"></iframe>
+                    <figcaption>iframe</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="page-heads" aria-labelledby="t-page-heads">
+            <h2 class="section-title" id="t-page-heads">Page head</h2>
+            <div class="sheet pg-pad">
+                <div class="page-head lost pg-flush">
+                    <p class="lost-code" aria-hidden="true">404</p>
+                    <p class="page-title lost-title">找不到頁面</p>
+                    <p class="page-lead">找不到你要的頁面 QQ</p>
+                    <p class="lost-actions"><a class="btn btn-primary" href="/"><svg class="icon" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                                <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                                <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                            </svg>回到首頁</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="pgDialog" aria-labelledby="pgDialogTitle" closedby="any">
+        <form method="dialog" class="pg-dialog">
+            <h2 id="pgDialogTitle">dialog</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent placerat at lorem ut ullamcorper.</p>
+            <label class="check"><input type="checkbox" checked>Checked</label>
+            <div class="pg-dialog-actions">
+                <button class="btn" value="cancel">Cancel</button>
+                <button class="btn btn-primary" value="ok" autofocus>OK</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="cmp" id="cmp" aria-labelledby="cmpTitle" closedby="any">
+        <div class="cmp-head">
+            <h2 id="cmpTitle">cube-arcade-icon.png</h2>
+            <button class="icon-btn" type="button" data-close aria-label="關閉" title="關閉"><svg class="icon"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 6l-12 12" />
+                    <path d="M6 6l12 12" />
+                </svg></button>
+        </div>
+        <div class="cmp-stage" id="cmpStage" data-compare>
+            <img src="/web-assets/common/icons/cube-arcade-icon.png" alt="壓縮">
+            <img class="cmp-before" src="/web-assets/common/icons/cube-arcade-icon.png" alt="原檔"
+                style="filter:grayscale(1)">
+        </div>
+        <input class="cmp-range" type="range" id="cmpRange" min="0" max="100" value="50" aria-label="比較滑桿：左原檔，右壓縮">
+        <p class="cmp-meta"><span>原檔 1.2 MB</span><span>壓縮 696 KB</span></p>
+    </dialog>
+
+    <div id="pgPopover" popover>
+        <p>popover · Lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <footer class="site-footer">
+        <p>Coolbee・2026・版權沒有・翻印不究</p>
+    </footer>
+</body>
+
+</html>

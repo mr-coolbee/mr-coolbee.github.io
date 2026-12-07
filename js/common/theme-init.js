@@ -1,9 +1,9 @@
-(function () {
-    const STORAGE_KEY = "theme-preference";
-    let pref = null;
+(() => {
+    let theme = null;
     try {
-        pref = localStorage.getItem(STORAGE_KEY);
-    } catch {}
-    const effective = (pref === "light" || pref === "dark") ? pref : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", effective);
+        theme = localStorage.getItem("theme-preference");
+    } catch { }
+    if (theme !== "light" && theme !== "dark") return;
+    document.querySelector('meta[name="color-scheme"]').content = theme;
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = theme === "dark" ? "#121419" : "#e4ebf3";
 })();

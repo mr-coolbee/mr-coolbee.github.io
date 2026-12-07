@@ -1,0 +1,77 @@
+.accounts .row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+}
+
+.handles {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--control-h);
+    padding: 0 10px;
+    border: var(--hairline) solid var(--line);
+    border-radius: calc(var(--control-h) / 2);
+    background: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.05));
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.handle:hover {
+    background: var(--row-hover);
+    text-decoration: none;
+}
+
+.handle:active {
+    background: var(--row-active);
+}
+
+.handle svg.icon {
+    width: 14px;
+    height: 14px;
+    color: var(--text-3);
+}
+
+.handle-icon {
+    display: inline-grid;
+}
+
+.handle-icon>svg {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s ease, scale 0.2s var(--ease-out);
+}
+
+.handle .if-copied {
+    opacity: 0;
+    scale: 0.6;
+    color: var(--success);
+}
+
+.handle[data-copied] .if-idle {
+    opacity: 0;
+    scale: 0.6;
+}
+
+.handle[data-copied] .if-copied {
+    opacity: 1;
+    scale: 1;
+}
+
+@media (max-width: 479px) {
+    .accounts .row-multi {
+        grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .accounts .row-multi .handles {
+        grid-column: 2;
+        justify-content: flex-start;
+    }
+}
